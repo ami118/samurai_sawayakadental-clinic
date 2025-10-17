@@ -1,0 +1,986 @@
+/* ========================
+   共通設定
+======================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  color: #333;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* 見出しやキャッチコピーだけ → 明朝体 */
+h1, h2, h3, .hero-text {
+  font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN",
+               "Hiragino Mincho Pro", "MS PMincho", serif;
+}
+
+h2 {
+  font-size: 50px;
+  padding: 20px 0;
+  text-align: center;
+  line-height: 2.0%;
+  letter-spacing: 8px;
+}
+
+h3{
+  font-size: 25px;
+}
+ 
+@media screen and (max-width: 798px) {
+  h2 {
+    font-size: 30px;
+    padding: 0;
+    text-align: center;
+    line-height: 0.5%;
+    letter-spacing: 5px;
+  }
+}
+
+/* ========================
+   ヘッダー
+======================== */
+#main-header {
+  display: flex;
+  align-items: center;            /* 上下中央 */
+  margin: 30px 30px;
+  background: rgba(255, 255, 255, 0.95);
+  position: relative;
+  z-index: 1000;
+}
+
+/* ロゴ */
+#main-header .logo img {
+  width: 180px;
+  height: auto;
+}
+
+#main-header .nav {
+  flex: 1;
+  display: flex;
+  justify-content: center; /* 中央寄せ */
+}
+
+/* ナビゲーションをロゴの右に横並び */
+#main-header .nav ul {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#main-header .nav ul li {
+  position: relative;
+}
+
+#main-header .nav ul li a {
+  text-decoration: none;
+  color: #333;
+  transition: color 0.3s;
+}
+
+#main-header .nav ul li a:hover {
+  color: #0077b6;
+}
+
+/* サブメニュー（診療案内） */
+#main-header .nav ul li ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 0;
+}
+
+#main-header .nav ul li:hover > ul {
+  display: flex;
+}
+
+#main-header .nav ul li ul li a {
+  padding: 10px 15px;
+  white-space: nowrap;
+}
+
+#main-header .nav ul li ul li a:hover {
+  background: #87CEEB;
+  color: #fff;
+}
+
+/* 電話番号＋予約ボタンをナビの右側に配置 */
+#main-header > ul {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 電話番号 */
+#main-header .tel {
+  font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN",
+  "Hiragino Mincho Pro", "MS PMincho", serif;
+  color: #0077b6;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+/* ご予約ボタン */
+#main-header .btn {
+  font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN",
+  "Hiragino Mincho Pro", "MS PMincho", serif;
+  display: inline-block;
+  padding: 10px 25px;
+  background: #5AC4F6;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background 0.3s;
+  font-size: 20px;
+}
+
+#main-header .btn:hover {
+  background: #0077b6;
+}
+
+/* ヘッダー全体で縦に崩れないよう調整 */
+#main-header * {
+  box-sizing: border-box;
+}
+
+
+/* ▼ 診療案内のサブメニュー（中央揃え） */
+#main-header .nav ul li ul {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  position: absolute;
+  top: 100%;
+  left: 50%;                 /* 親要素の中央に配置 */
+  transform: translate(-50%, 10px); /* 中央基準にずらす */
+  background: #fff;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-width: 160px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  text-align: center;        /* ← 中央揃え */
+}
+
+/* ▼ ホバー時に表示 */
+#main-header .nav ul li:hover > ul {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0); /* 表示時も中央維持 */
+}
+
+/* ▼ サブメニュー内リンク */
+#main-header .nav ul li ul li a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #333;
+  transition: all 0.3s ease;
+  box-sizing: border-box; /* ← これ重要！paddingを含めて100%に */
+}
+
+#main-header .nav ul li ul li a:hover {
+  background: #87CEEB;
+  color: #fff;
+}
+
+ /* ========================
+   ヘッダーのレスポンシブ対応
+======================== */
+@media screen and (max-width: 798px) {
+  /* 全体の配置 */
+  #main-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* ロゴ */
+  #main-header .logo img {
+    width: 150px;
+  }
+
+  /* ナビ非表示（デフォルト） */
+  #main-header .nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    background: #fff;
+    border-top: 1px solid #ddd;
+  }
+
+  #main-header .nav {
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+
+  /* ナビのリンク配置 */
+  #main-header .nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  #main-header > ul {
+    position: static;
+    transform: none;
+    margin-top: 10px;
+    justify-content: flex-start;
+  }
+
+  #main-header .nav ul li {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+  }
+
+  #main-header .nav ul li a {
+    display: block;
+    padding: 15px;
+    width: 100%;
+  }
+
+  /* サブメニュー */
+  #main-header .nav ul li ul {
+    position: static;
+    transform: none;
+    border: none;
+    box-shadow: none;
+    background: #f8f9fa;
+    display: none;
+  }
+
+  /* サブメニュー表示 */
+  #main-header .nav ul li.open > ul {
+    display: block;
+  }
+
+  /* 電話番号・予約ボタンも下に移動 */
+  #main-header > ul {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  #main-header .btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  /* ハンバーガーメニュー */
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 26px;
+    color: #333;
+  }
+}
+
+/* PC時はハンバーガーを非表示 */
+.menu-toggle {
+  display: none;
+}
+
+ 
+/* ========================
+   メインビジュアル
+======================== */
+.hero {
+  position: relative;
+  background: url(./素材/img/img3.jpg) no-repeat center center/cover; /* 仮画像 */
+  height: 600px;
+}
+ 
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 80px;
+  transform: translateY(-50%) rotate(45deg); /* 菱形に回転 */
+  width: 250px;          /* 正方形の幅 */
+  height: 250px;         /* 正方形の高さ */
+  background: rgba(255, 255, 255, 0.8); /* 白で少し透明 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* テキストを水平に戻す */
+.hero-text p {
+  transform: rotate(-45deg);
+  text-align: center;
+  font-size: 1.5rem; /* 調整可能 */
+  margin: 0;
+  line-height: 1.4;
+  color: #333;
+  white-space: nowrap;          /* 折り返し禁止 */
+
+}
+
+
+.hero-text.bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+ 
+.hero h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+ 
+/* ========================
+   当院の特徴セクション
+======================== */
+.clinic-features {
+  background-color: #f6fbfd;
+  padding: 60px 20px;
+}
+
+/* ==== 各ブロック ==== */
+.feature-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 60px;
+  max-width: 1000px;
+  margin: 0 auto;       /* 上下マージンを0に統一 */
+  padding: 60px 0;      /* 上下の空白を均等に */
+  border-bottom: 1px solid #cfe8ef; /* 区切り線 */
+}
+
+.feature-block:last-child {
+  border-bottom: none;  /* 最後の線を消す */
+  padding-bottom: 60px; /* 下空白は残す */
+}
+
+
+/* ==== 画像（左） ==== */
+.feature-image {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.feature-image img {
+  width: 100%;
+  max-width: 420px;
+  height: 280px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ==== テキスト（右） ==== */
+.feature-text {
+  flex: 1;
+  text-align: left;
+}
+
+/* ==== 見出し（先頭文字に菱形） ==== */
+.with-diamond {
+  position: relative;
+  display: inline-block;
+  color: #0077b6;
+  margin-bottom: 15px;
+  z-index: 1;
+}
+
+.with-diamond::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.35em; /* 最初の文字の後ろに菱形が重なる */
+  width: 40px;
+  height: 40px;
+  background-color: #d9f3fa;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 4px;
+  opacity: 0.6;
+  z-index: -1;
+}
+
+.feature-text p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.7;
+}
+
+.section-title {
+  position: relative;         
+}
+
+.section-title::after {
+  content: "ABOUT US";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 6rem;
+  color: rgba(0, 0, 0, 0.03); 
+  width: 100%;              
+  text-align: center;        
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;    
+  letter-spacing: 40px;           
+}
+
+
+
+/* ==== スマホ対応 ==== */
+@media screen and (max-width: 768px) {
+  .feature-block {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .feature-text {
+    text-align: center;
+  }
+
+  .feature-image {
+    justify-content: center;
+  }
+
+  .feature-image img {
+    max-width: 90%;
+    height: 220px;
+  }
+}
+
+
+
+
+/* ========================
+   診療案内ページ
+======================== */
+/* ===== トップページ専用 診療案内セクション ===== */
+.top-services {
+  background-color: #ffffff;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.top-services .container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.top-services .section-lead {
+  color: #555;
+  margin-bottom: 60px;
+  font-size: 1rem;
+}
+
+/* ✅ 横並びのレイアウトをGridで制御 */
+/* 4列固定レイアウト */
+.top-services .services-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* ✅ 4列固定 */
+  gap: 40px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+
+/* 各診療カード */
+.top-services .service-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f6fbfd;
+  border-radius: 12px;
+  padding: 30px 20px;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.top-services .service-item:hover {
+  background-color: #e9f5fb;
+  transform: translateY(-4px);
+}
+
+.top-services .service-icon {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 20px;
+}
+
+.top-services .service-text h3 {
+  color: #0077b6;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.top-services .service-text p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.top-services .service-link {
+  color: #0077b6;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #0077b6;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.top-services .service-link:hover {
+  color: #005f8f;
+  border-color: #005f8f;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 768px) {
+  .top-services .services-list {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .top-services .services-list {
+    grid-template-columns: repeat(2, 1fr); /* タブレットでは2列 */
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .top-services .services-list {
+    grid-template-columns: 1fr; /* スマホでは1列 */
+  }
+}
+
+
+
+/* 診療案内 見出し＋アイコン横並び */
+.service-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.service-header img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.service-header h3 {
+  font-size: 1.4rem;
+  color: #0077b6;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* 各診療セクションの余白など */
+.service-item {
+  margin-bottom: 40px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 30px;
+}
+
+
+
+
+
+/* ========================
+   お知らせ
+======================== */
+/* ニュース全体 */
+.hero-news {
+  position: relative;
+  padding: 40px 20px;
+  background: url('./素材/img/img2.jpg')no-repeat center center/cover;;
+  background-attachment: fixed; /* スクロール固定 */
+  margin-top: 40px;  
+}
+
+.hero-news::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.8); /* 透明な白を重ねる */
+  z-index: 0;
+  padding-bottom: 60px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.hero-news * {
+  position: relative;
+  z-index: 1; /* テキストを手前に表示 */
+}
+
+.l-desc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.more-arrow--w {
+  text-decoration: none;
+  color: #0077b6;
+  font-weight: bold;
+}
+
+/* ニュースリスト */
+.t-news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;           /* 左右中央寄せ */
+  max-width: 800px;          /* 中央寄せの幅 */
+}
+
+.list-item {
+  margin-bottom: 12px;
+}
+
+.list-item a {
+  display: flex;                /* 横並び */
+  align-items: center;          /* 上下中央揃え */
+  justify-content: space-between; /* 左右に均等配置 */
+  gap: 10px;                    /* 各要素間の隙間 */
+  text-decoration: none;
+  color: #333;
+  padding: 15px 20px;           /* 内側余白を均等に */
+  background: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.list-item a:hover {
+  background: #5AC4F6;
+  color: #fff;
+}
+
+/* 日付 */
+.list-item time {
+  width: 100px;                  /* 幅固定で揃える */
+  text-align: center;            /* 文字中央 */
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* カテゴリ */
+.post-category01 {
+  width: 100px;                 /* 幅固定で揃える */
+  text-align: center;            /* カテゴリ文字を中央 */
+  flex-shrink: 0;
+}
+
+.post-category01 .category {
+  display: inline-block;
+  background: #0077b6;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* タイトル */
+.list-txt {
+  flex: 1;                        /* 残り幅を使用 */
+  text-align: left;                /* 左揃え */
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ホバーでリンク色を変える */
+.list-item a:hover .list-txt {
+  color: #fff;
+}
+
+
+/* ========================
+   本文ページ
+======================== */
+
+/* ========================
+   アクセス
+======================== */
+
+.hours-table-section {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hours-table th,
+.hours-table td {
+  border-top: none;    /* 横線消す */
+  border-bottom: none; /* 横線消す */
+  border-right: 1px solid #ddd; /* 縦線は残す */
+  padding: 12px 8px;
+  font-size: 1rem;
+}
+
+.hours-table th {
+  font-weight: 600;
+}
+
+.hours-table td {
+  text-align: center;
+}
+
+
+.access-info {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+  flex: 1;                /* 残りの幅を文章に割り当て */
+  min-width: 250px;       /* 最小幅 */
+  line-height: 1.6;
+}
+
+.access-wrapper {
+  display: flex;
+  gap: 40px;              /* 文章と画像の間のスペース */
+  align-items: flex-start; /* 上揃え */
+  flex-wrap: wrap;        /* 画面が狭くなったら縦並びに */
+}
+
+.map-container {
+  flex: 0 0 400px;        /* 固定幅 400px */
+  max-width: 100%;        /* スマホなどで画面幅に収まる */
+  overflow: hidden;
+  margin: 0 auto 40px; 
+}
+
+.map-container img {
+  width: 100%;            /* 親の幅に合わせる */
+  height: auto;           /* 縦横比を維持 */
+  display: block;
+}
+
+.map-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 25px;
+  background: #5AC4F6;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.map-btn:hover {
+  background: #0077b6;
+}
+
+
+/* ========================
+  当院について
+======================== */
+/* 院長挨拶 */
+.director-message {
+  padding: 40px 0 100px; 
+  text-align: center;
+  color: #333;
+  background-image: url("./素材/img/img8.jpg"); 
+  background-size: cover;      /* 画像を全体に広げる */
+  background-position: center; /* 中央に配置 */
+  background-attachment: fixed; /* スクロールしても固定*/
+  position: relative;
+}
+
+.director-message::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.85); /* ← 透明白のフィルター */
+}
+
+.director-message .container {
+  position: relative;
+  z-index: 2; /* 背景の上に文字を表示 */
+}
+
+.director-message h2 {
+  font-size: 28px;
+  color: #0077b6;
+  margin-bottom: 15px;
+}
+
+.director-message h3 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.director-message p {
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.9;
+  color: #444;
+  font-size: 16px;
+}
+
+/* スタッフ紹介 */
+.staff.clean-trust .staff-photo {
+  width: 150px;   
+  height: 150px; 
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.staff.clean-trust {
+  padding: 80px 0;
+  background-color: #f9fcff; 
+}
+
+.staff.clean-trust h2 {
+  text-align: center;
+  font-size: 28px;
+  color: #0077b6; 
+  margin-bottom: 60px;
+}
+
+.staff.clean-trust .staff-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  max-width: 900px;
+  margin: 0 auto 60px;
+  padding: 25px;
+  background-color: #ffffff; /* 白で清潔感 */
+  border-left: 4px solid #5AC4F6; /* アクセントラインで清潔感と信頼感 */
+  border-radius: 8px;
+}
+
+.staff-clean .staff-photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px; /* 丸より角丸で整然感 */
+  flex-shrink: 0;
+}
+
+.staff.clean-trust .staff-info h3 {
+  font-size: 20px;
+  color: #004466;
+  margin-bottom: 10px;
+}
+
+.staff.clean-trust .staff-info p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #333;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 768px) {
+  .staff.clean-trust .staff-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-left: none;
+    border-top: 4px solid #5AC4F6;
+  }
+
+  .staff.clean-trust .staff-photo {
+    margin-bottom: 15px;
+  }
+}
+
+
+ 
+/* ========================
+   フッター
+======================== */
+.site-footer {
+  font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN",
+  "Hiragino Mincho Pro", "MS PMincho", serif;
+  width: 100%;
+  background-color: #5AC4F6;
+  color: #fff;
+  padding: 30px 0;
+  box-sizing: border-box; /* 念のため */
+}
+
+/* ================================
+   フッター内レイアウト
+================================ */
+.footer-inner {
+  max-width: 1100px; /* 中身の幅を制限（背景は全幅） */
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ================================
+   ナビゲーション
+================================ */
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  display: flex;
+  gap: 30px;
+}
+
+.footer-nav a {
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.footer-nav a:hover {
+  opacity: 0.8;
+}
+
+.copyright {
+  font-size: 13px;
+  margin: 5px 0 0;
+  text-align: center;
+
+}
+
+@media (max-width: 600px) {
+  .footer-nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+
+
+
